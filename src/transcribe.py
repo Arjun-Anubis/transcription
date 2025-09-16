@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argument_parser
+import detection
 import whisper
 
 args = argument_parser.parser.parse_args()
@@ -7,6 +8,8 @@ args = argument_parser.parser.parse_args()
 
 model = whisper.load_model(args.model)
 result = model.transcribe(args.file, fp16 = False)
+detection.ask_llama2(result["text"])
+
 
 # print(result["text"])
 if args.output:
