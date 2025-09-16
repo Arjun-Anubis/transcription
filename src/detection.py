@@ -28,10 +28,10 @@ def ask_llama2(transcript: str) -> ChatResponse:
 	actual_prompt = f"{prompt} {transcript}"
 
 
-	repsonse: ChatResponse = chat(
+	response: ChatResponse = chat(
 			model="llama2",
 			messages=[
 				{"role": "user", "content": prompt }
 			]
 			)
-	print(response)
+	print(response["message"]["content"])
